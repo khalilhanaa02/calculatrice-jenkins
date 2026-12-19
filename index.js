@@ -3,7 +3,7 @@ const express = require('express');
 const app = express();
 
 app.get('/', (req, res) => {
-    res.send('Bienvenue dans la calculatrice API - Version 2');
+    res.send('Bienvenue dans la calculatrice API - Version 2.0');
 });
 
 app.get('/:operation/:a/:b', (req, res) => {
