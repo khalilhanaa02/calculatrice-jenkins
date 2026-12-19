@@ -23,6 +23,12 @@ pipeline {
             }
         }
 
+        stage('Test') {
+            steps {
+                bat 'npm test'
+            }
+        }
+
         stage('Build') {
             steps {
                 bat 'npm run build'
