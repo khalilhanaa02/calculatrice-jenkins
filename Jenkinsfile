@@ -11,6 +11,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -35,6 +36,16 @@ pipeline {
                 bat 'npm pack'
                 archiveArtifacts artifacts: '*.tgz'
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Bravo, déploiement réussi !'
+        }
+
+        failure {
+            echo 'Erreur : le pipeline a échoué.'
         }
     }
 }
